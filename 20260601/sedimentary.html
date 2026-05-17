@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>沉積岩 AR</title>
+
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:"Noto Sans TC", Arial, sans-serif;
+}
+
+#back{
+  position:fixed;
+  top:15px;
+  left:15px;
+  z-index:999;
+  background:rgba(0,0,0,.7);
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+  font-size:16px;
+  text-decoration:none;
+}
+
+#hint{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:999;
+  background:rgba(0,0,0,.65);
+  color:white;
+  padding:10px 16px;
+  border-radius:12px;
+  font-size:15px;
+  text-align:center;
+}
+
+#bgmFrame{
+  position:fixed;
+  width:0;
+  height:0;
+  border:none;
+  opacity:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<iframe src="bgm.html" allow="autoplay" id="bgmFrame"></iframe>
+
+<a id="back" href="final exam.html">返回地圖</a>
+
+<div id="hint">
+請掃描沉積岩圖片，即可觀看沉積岩介紹與種類
+</div>
+
+<a-scene
+mindar-image="imageTargetSrc: sedimentary%20rock.mind; autoStart:true; uiScanning:true; uiLoading:true; uiError:true;"
+color-space="sRGB"
+renderer="colorManagement:true; physicallyCorrectLights:true;"
+vr-mode-ui="enabled:false"
+device-orientation-permission-ui="enabled:false">
+
+<a-assets>
+  <img id="rock" src="sedimentary rock.JPG">
+  <img id="rockType" src="sedimentary rock type.png">
+</a-assets>
+
+<a-camera position="0 0 0" look-controls="enabled:false"></a-camera>
+
+<a-entity mindar-image-target="targetIndex:0">
+
+  <!-- 沉積岩主圖 -->
+  <a-plane
+    src="#rock"
+    position="0 0.65 0"
+    width="1.5"
+    height="0.75"
+    animation="property: position; to: 0 0.75 0; dir: alternate; dur: 1200; loop: true; easing: easeInOutSine">
+  </a-plane>
+
+  <!-- 標題 -->
+  <a-text
+    value="沉積岩 Sedimentary Rock"
+    position="0 -0.02 0"
+    align="center"
+    color="#FFD34E"
+    width="3.3">
+  </a-text>
+
+  <!-- 沉積岩說明框 -->
+  <a-plane
+    position="0 -0.58 0"
+    width="2.35"
+    height="0.82"
+    color="#1c1c1c"
+    opacity="0.78"
+    material="shader: flat">
+  </a-plane>
+
+  <!-- 沉積岩說明文字 -->
+  <a-text
+    value="已存在的岩石受到風化作用後變為碎屑，\n再經搬運、沉積及石化等作用形成。\n\n生物之遺骸等，也可經搬運、沉積\n及石化等作用形成沉積岩。\n\n例：礫岩、砂岩、頁岩、石灰岩。"
+    position="0 -0.54 0.01"
+    align="center"
+    color="#FFFFFF"
+    width="2.05"
+    line-height="52">
+  </a-text>
+
+  <!-- 沉積岩種類圖 -->
+  <a-plane
+    src="#rockType"
+    position="0 -1.72 0"
+    width="2.2"
+    height="0.9">
+  </a-plane>
+
+  <!-- 種類文字 -->
+  <a-text
+    value="常見種類：礫岩、砂岩、頁岩、石灰岩"
+    position="0 -2.37 0"
+    align="center"
+    color="#FFD44D"
+    width="3">
+  </a-text>
+
+</a-entity>
+
+</a-scene>
+
+</body>
+</html>
